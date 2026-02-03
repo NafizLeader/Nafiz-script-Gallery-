@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nafiz Script Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://pl28579238.effectivegatecpm.com/2e/4a/ae/2e4aae473dac5bbc066677a4db357c68.js"></script>
+
+    <style>
+        /* CSS Variables & Theme */
+        :root {
+            --primary: #2563EB;
+            --dark: #0F172A;
+            --bg: #F8FAFC;
+            --text: #334155;
+            --card-bg: #FFFFFF;
+            --accent: #22C55E;
+            --border: #e2e8f0;
+        }
+
+        body.dark {
+            --bg: #020617;
+            --text: #e2e8f0;
+            --card-bg: #1e293b;
+            --border: #334155;
+            --dark: #0f172a; /* Header stays dark */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; transition: background 0.3s, color 0.3s; }
+        body { background-color: var(--bg); color: var(--text); padding-bottom: 80px; }
+        a { text-decoration: none; }
+
+        /* Header */
+        header { background: var(--dark); color: white; padding: 15px 20px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1000px; margin: 0 auto; }
+        .logo { font-size: 1.3rem; font-weight: bold; color: var(--accent); letter-spacing: 1px; }
+        .nav-actions button { background: rgba(255,255,255,0.1); border: none; color: white; width: 35px; height: 35px; border-radius: 50%; margin-left: 10px; cursor: pointer; }
+
+        /* Ad Containers */
+        .ad-banner { background: #eee; min-height: 60px; display: flex; justify-content: center; align-items: center; margin: 10px 0; overflow: hidden; }
+        .native-ad { border: 1px dashed var(--primary); padding: 5px; margin: 15px 0; min-height: 100px; background: rgba(37, 99, 235, 0.05); border-radius: 8px; text-align: center; }
+
+        /* Main Layout */
+        #app { max-width: 1000px; margin: 0 auto; padding: 10px; }
+        
+        /* Category Filter */
+        .categories { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 15px; scrollbar-width: none; }
+        .cat-pill { white-space: nowrap; padding: 6px 15px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; font-size: 0.9rem; cursor: pointer; }
+        .cat-pill.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* Script Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); cursor: pointer; }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        
+        .card-thumb { height: 100px; background: linear-gradient(135deg, var(--dark), #1e293b); display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 2.5rem; }
+        .card-body { padding: 12px; }
+        .card-tag { font-size: 0.7rem; color: var(--primary); background: rgba(37,99,235,0.1); padding: 2px 8px; border-radius: 4px; font-weight: bold; }
+        .card-title { font-size: 0.95rem; font-weight: 600; margin: 5px 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .card-footer { display: flex; justify-content: space-between; font-size: 0.8rem; color: #64748b; margin-top: 5px; }
+
+        /* Detail View */
+        .detail-view { background: var(--card-bg); padding: 20px; border-radius: 15px; animation: fadeIn 0.3s; }
+        .back-btn { background: none; border: none; color: var(--primary); font-size: 1rem; cursor: pointer; margin-bottom: 15px; display: flex; align-items: center; gap: 5px; }
+        .detail-header h1 { font-size: 1.5rem; color: var(--primary); margin-bottom: 5px; }
+        .detail-meta { font-size: 0.9rem; color: #64748b; margin-bottom: 15px; }
+        
+        .section-title { font-size: 1.1rem; font-weight: bold; margin: 20px 0 10px; border-left: 4px solid var(--accent); padding-left: 10px; }
+        .feature-list li { margin-bottom: 5px; list-style: none; padding-left: 20px; position: relative; }
+        .feature-list li::before { content: "✔"; color: var(--accent); position: absolute; left: 0; }
+        
+        .warning-box { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #ef4444; padding: 10px; border-radius: 8px; font-size: 0.9rem; margin-top: 20px; }
+
+        /* Sticky Bottom Bar */
+        .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card-bg); padding: 12px; box-shadow: 0 -4px 15px rgba(0,0,0,0.1); display: flex; gap: 10px; z-index: 99; border-top: 1px solid var(--border); }
+        .btn { flex: 1; padding: 12px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; text-align: center; font-size: 1rem; }
+        .btn-download { background: var(--accent); color: white; flex: 2; }
+        .btn-tg { background: #0088cc; color: white; flex: 1; display: flex; align-items: center; justify-content: center; }
+
+        /* Modal (Logic) */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .modal-box { background: var(--card-bg); width: 90%; max-width: 400px; padding: 25px; border-radius: 15px; text-align: center; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        
+        .progress-container { background: #e2e8f0; height: 10px; border-radius: 5px; margin: 15px 0; overflow: hidden; }
+        .progress-bar { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+        
+        .timer-circle { width: 60px; height: 60px; border-radius: 50%; border: 4px solid var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 15px auto; color: var(--primary); }
+        
+        .modal-btn { background: var(--primary); color: white; border: none; padding: 12px 20px; width: 100%; border-radius: 8px; font-size: 1rem; cursor: pointer; margin-top: 10px; }
+        .modal-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+        .close-modal { position: absolute; top: 10px; right: 15px; background: none; border: none; font-size: 1.5rem; color: #94a3b8; cursor: pointer; }
+
+        .hidden { display: none !important; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo"><i class="fas fa-code"></i> NafizScript</div>
+            <div class="nav-actions">
+                <button onclick="toggleTheme()"><i class="fas fa-moon" id="themeIcon"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="ad-banner">
+        <script type="text/javascript">
+            atOptions = { 'key' : '18e0667cf5d47c51aed06a09ca744b8c', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/18e0667cf5d47c51aed06a09ca744b8c/invoke.js"></script>
+    </div>
+
+    <main id="app">
+        
+        <div id="homePage">
+            <div class="categories">
+                <div class="cat-pill active" onclick="filterScripts('All')">All</div>
+                <div class="cat-pill" onclick="filterScripts('PHP')">PHP</div>
+                <div class="cat-pill" onclick="filterScripts('Telegram Bot')">Telegram Bot</div>
+                <div class="cat-pill" onclick="filterScripts('HTML')">HTML</div>
+            </div>
+
+            <div class="grid" id="scriptGrid">
+                </div>
+        </div>
+
+        <div id="detailsPage" class="hidden">
+            <div class="detail-view">
+                <button class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back</button>
+                
+                <h1 id="dt-title">Script Title Here</h1>
+                <div class="detail-meta">
+                    <span><i class="fas fa-eye"></i> <span id="dt-views">1.2k</span> Views</span> &nbsp;|&nbsp; 
+                    <span><i class="fas fa-star"></i> 5.0 Rating</span>
+                </div>
+
+                <div class="native-ad">
+                    <script async="async" data-cfasync="false" src="https://pl28584402.effectivegatecpm.com/f2be2bea3c7856f1a60269166df1d545/invoke.js"></script>
+                    <div id="container-f2be2bea3c7856f1a60269166df1d545"></div>
+                </div>
+
+                <div class="section-title">Features</div>
+                <ul class="feature-list" id="dt-features">
+                    </ul>
+
+                <div class="section-title">Description</div>
+                <p id="dt-desc" style="line-height: 1.6; color: var(--text);">
+                    Script description will appear here...
+                </p>
+
+                <div class="warning-box">
+                    <i class="fas fa-exclamation-triangle"></i> This script is for educational purposes only. Do not resell.
+                </div>
+            </div>
+            
+            <div class="bottom-bar">
+                <a href="https://t.me/YourChannel" target="_blank" class="btn btn-tg"><i class="fab fa-telegram-plane"></i></a>
+                <button class="btn btn-download" onclick="openDownloadModal()">Download Now</button>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="ad-banner">
+        <script type="text/javascript">
+            atOptions = { 'key' : '18e0667cf5d47c51aed06a09ca744b8c', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/18e0667cf5d47c51aed06a09ca744b8c/invoke.js"></script>
+    </div>
+
+    <div id="downloadModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            
+            <h2 style="color: var(--primary);">Unlock Link</h2>
+            <p style="font-size: 0.9rem; margin-top: 5px; color: #64748b;">Complete steps to get the file.</p>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p>Ad Views: <b id="adCount">0</b> / 5</p>
+
+            <div id="stepAds">
+                <button class="modal-btn" id="adBtn" onclick="watchAd()">
+                    <i class="fas fa-external-link-alt"></i> View Ad
+                </button>
+            </div>
+
+            <div id="stepTimer" class="hidden">
+                <div class="timer-circle" id="timerDisplay">20</div>
+                <p>Generating Link...</p>
+            </div>
+
+            <div id="stepFinal" class="hidden">
+                <button class="modal-btn" style="background: var(--accent);" onclick="finalDownloadAction()">
+                    <i class="fas fa-download"></i> Get File
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // 1. FIREBASE CONFIG (Ready for future Admin Panel)
+        const firebaseConfig = {
+            apiKey: "AIzaSyARxwVwKKJ3dbKSvWdqvDpWpvVokMCihjY",
+            authDomain: "easyearningbot-1aa62.firebaseapp.com",
+            databaseURL: "https://easyearningbot-1aa62-default-rtdb.firebaseio.com",
+            projectId: "easyearningbot-1aa62",
+            storageBucket: "easyearningbot-1aa62.firebasestorage.app",
+            messagingSenderId: "241371613065",
+            appId: "1:241371613065:web:9cd21f43d9ae43ea420358",
+            measurementId: "G-NLVRQ76LBL"
+        };
+        // Note: Firebase is initialized but currently we use local array for User Panel.
+        
+        // 2. DATABASE (এখানে আপনার সব স্ক্রিপ্ট অ্যাড করবেন)
+        const scriptsData = [
+            {
+                id: 1,
+                title: "Advanced Telegram Bot PHP Script",
+                category: "Telegram Bot",
+                features: ["Admin Panel Included", "Auto Reply System", "Broadcast Feature"],
+                desc: "This is a high-quality PHP script for creating Telegram bots. It supports database integration and webhook handling.",
+                views: "1.5k",
+                link: "https://www.mediafire.com/" // আপনার ফাইলের লিঙ্ক
+            },
+            {
+                id: 2,
+                title: "Portfolio Website Source Code",
+                category: "HTML",
+                features: ["Responsive Design", "Dark Mode", "Contact Form"],
+                desc: "A clean and modern portfolio template for developers. Built with HTML, CSS, and JS.",
+                views: "850",
+                link: "https://github.com/"
+            },
+            {
+                id: 3,
+                title: "Earning App Admin Panel UI",
+                category: "PHP",
+                features: ["Dashboard Analytics", "User Management", "Withdraw Request"],
+                desc: "Complete Admin Panel UI for earning applications. Easy to customize and integrate.",
+                views: "2.1k",
+                link: "#"
+            }
+        ];
+
+        // 3. UI FUNCTIONS
+        const grid = document.getElementById('scriptGrid');
+        const homePage = document.getElementById('homePage');
+        const detailsPage = document.getElementById('detailsPage');
+        let currentScriptLink = "";
+
+        // Render Scripts
+        function renderScripts(filter = 'All') {
+            grid.innerHTML = "";
+            const filtered = filter === 'All' ? scriptsData : scriptsData.filter(s => s.category.includes(filter));
+            
+            filtered.forEach(script => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => showDetails(script);
+                card.innerHTML = `
+                    <div class="card-thumb"><i class="fas fa-code"></i></div>
+                    <div class="card-body">
+                        <span class="card-tag">${script.category}</span>
+                        <div class="card-title">${script.title}</div>
+                        <div class="card-footer">
+                            <span><i class="fas fa-eye"></i> ${script.views}</span>
+                            <span>Free</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        // Filter Logic
+        function filterScripts(cat) {
+            document.querySelectorAll('.cat-pill').forEach(el => el.classList.remove('active'));
+            event.target.classList.add('active');
+            renderScripts(cat);
+        }
+
+        // Show Details
+        function showDetails(script) {
+            homePage.classList.add('hidden');
+            detailsPage.classList.remove('hidden');
+            
+            document.getElementById('dt-title').innerText = script.title;
+            document.getElementById('dt-desc').innerText = script.desc;
+            document.getElementById('dt-views').innerText = script.views;
+            
+            const featureUl = document.getElementById('dt-features');
+            featureUl.innerHTML = "";
+            script.features.forEach(f => {
+                featureUl.innerHTML += `<li>${f}</li>`;
+            });
+            
+            currentScriptLink = script.link;
+            window.scrollTo(0,0);
+        }
+
+        function goHome() {
+            detailsPage.classList.add('hidden');
+            homePage.classList.remove('hidden');
+        }
+
+        // 4. DOWNLOAD & ADS LOGIC
+        const AD_URL = "https://www.effectivegatecpm.com/kk5vq1axa?key=8940d16b03aad88a83682bcc9a7c998a";
+        let adsWatched = 0;
+        const totalAds = 5;
+
+        function openDownloadModal() {
+            document.getElementById('downloadModal').classList.remove('hidden');
+            resetModal();
+        }
+
+        function closeModal() {
+            document.getElementById('downloadModal').classList.add('hidden');
+        }
+
+        function resetModal() {
+            adsWatched = 0;
+            updateProgress();
+            document.getElementById('stepAds').classList.remove('hidden');
+            document.getElementById('stepTimer').classList.add('hidden');
+            document.getElementById('stepFinal').classList.add('hidden');
+            document.getElementById('adBtn').disabled = false;
+            document.getElementById('adBtn').innerText = "View Ad 1";
+        }
+
+        function updateProgress() {
+            document.getElementById('adCount').innerText = adsWatched;
+            document.getElementById('progressBar').style.width = (adsWatched / totalAds) * 100 + "%";
+        }
+
+        function watchAd() {
+            if (adsWatched < totalAds) {
+                // Open Ad
+                window.open(AD_URL, '_blank');
+                
+                // Button Lock State
+                const btn = document.getElementById('adBtn');
+                btn.disabled = true;
+                btn.innerText = "Checking...";
+                
+                // Simulate verification delay (2s)
+                setTimeout(() => {
+                    adsWatched++;
+                    updateProgress();
+                    
+                    if (adsWatched === totalAds) {
+                        startTimerSequence();
+                    } else {
+                        btn.disabled = false;
+                        btn.innerText = `View Ad ${adsWatched + 1}`;
+                    }
+                }, 2000);
+            }
+        }
+
+        function startTimerSequence() {
+            document.getElementById('stepAds').classList.add('hidden');
+            document.getElementById('stepTimer').classList.remove('hidden');
+            
+            let timeLeft = 20;
+            const timerDisplay = document.getElementById('timerDisplay');
+            timerDisplay.innerText = timeLeft;
+            
+            const timer = setInterval(() => {
+                timeLeft--;
+                timerDisplay.innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    document.getElementById('stepTimer').classList.add('hidden');
+                    document.getElementById('stepFinal').classList.remove('hidden');
+                }
+            }, 1000);
+        }
+
+        function finalDownloadAction() {
+            window.location.href = currentScriptLink;
+            closeModal();
+        }
+
+        // 5. DARK MODE TOGGLE
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            const icon = document.getElementById('themeIcon');
+            if(document.body.classList.contains('dark')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // Initialize
+        renderScripts();
+    </script>
+</body>
+</html>
